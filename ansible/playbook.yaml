@@ -1,0 +1,23 @@
+---
+- name: configure web servers
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: update all packages to the latest version
+      ansible.builtin.yum:
+        name: "*"
+        state: latest
+    
+    - name: install required packages
+      ansible.builtin.yum:
+        name:
+          - git
+          - docker
+        state: present
+
+    - name: start and enable docker service
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: yes
