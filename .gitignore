@@ -1,5 +1,9 @@
+# Terraform
 **/.terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
 *.tfplan
+
+# Environment variables
+.env
