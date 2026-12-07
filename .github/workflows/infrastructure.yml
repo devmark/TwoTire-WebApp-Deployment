@@ -42,10 +42,10 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run: terraform =terraform init
+        run: terraform init
 
       - name: Terraform Validate
-        run: terraform =terraform validate
+        run:  terraform validate
 
   provision:
     name: Provision Infrastructure
@@ -78,13 +78,13 @@ jobs:
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
-        run: terraform =terraform init
+        run: terraform init
 
       - name: Terraform Plan
-        run: terraform =terraform plan -out=tfplan
+        run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        run: terraform =terraform apply -auto-approve tfplan  
+        run: terraform apply -auto-approve tfplan
 
       - name: Get EC2 IP
         id: get_ec2_ip
