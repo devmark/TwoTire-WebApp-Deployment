@@ -20,3 +20,4 @@ jobs:
 
       - name: Verify AWS Authentication
         run: aws sts get-caller-identity
+#policy attatched
