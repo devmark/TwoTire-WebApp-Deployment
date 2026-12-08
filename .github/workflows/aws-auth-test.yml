@@ -10,6 +10,8 @@ permissions:
 jobs:
   debug:
     runs-on: ubuntu-latest
+    environment:
+      name: development
 
     steps:
       - name: Inspect OIDC Token Claims
