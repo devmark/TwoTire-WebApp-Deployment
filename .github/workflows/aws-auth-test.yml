@@ -24,6 +24,7 @@ jobs:
             console.log("Subject:", payload.sub);
             console.log("Audience:", payload.aud);
             console.log("Issuer:", payload.iss);
+            
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
