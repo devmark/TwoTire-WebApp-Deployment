@@ -24,7 +24,7 @@ data "aws_vpc" "default" {
 
 resource "aws_key_pair" "my_key" {
   key_name   = "ec2-key"
-  public_key = file(pathexpand("~/.ssh/id_rsa.pub"))
+  public_key = var.ssh_public_key
 }
 
 resource "aws_security_group" "TwoTireSG" {

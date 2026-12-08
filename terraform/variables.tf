@@ -9,3 +9,8 @@ variable "my_ip" {
   type        = string
   default     = "0.0.0.0/0"
 }
+
+variable "ssh_public_key" {
+  description = "The SSH public key for ec2"
+  type        = string
+}

@@ -53,6 +53,8 @@ jobs:
     needs: validate
     environment:
       name: development
+    env:
+      TF_VAR_ssh_public_key: ${{ secrets.EC2_SSH_PUBLIC_KEY }}
 
     permissions:
       contents: read
