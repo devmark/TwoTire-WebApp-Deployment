@@ -70,6 +70,22 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Inspect OIDC Token Claims
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken('sts.amazonaws.com');
+
+            const claims = JSON.parse(
+              Buffer.from(token.split('.')[1], 'base64url').toString()
+            );
+
+            console.log("Issuer:", claims.iss);
+            console.log("Audience:", claims.aud);
+            console.log("Subject:", claims.sub);
+            console.log("Repository:", claims.repository);
+            console.log("Branch:", claims.ref);
+
 
       - name: configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
