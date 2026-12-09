@@ -55,7 +55,7 @@ resource "aws_instance" "web" {
   instance_type   = "t3.micro"
   key_name        = aws_key_pair.my_key.key_name
   security_groups = [aws_security_group.TwoTireSG.name]
-  user_data = file("${path.module}/scripts/bootstrap.sh")
+  user_data       = file("${path.module}/scripts/bootstrap.sh")
 
   tags = {
     Name = "WebServer"
