@@ -50,3 +50,15 @@ resource "aws_security_group" "TwoTireSG" {
   }
 }
 
+resource "aws_instance" "web" {
+  ami             = data.aws_ami.ubuntu.id
+  instance_type   = "t3.micro"
+  key_name        = aws_key_pair.my_key.key_name
+  security_groups = [aws_security_group.TwoTireSG.name]
+  user_data       = file("${path.module}/scripts/bootstrap.sh")
+
+  tags = {
+    Name = "WebServer"
+  }
+}
+
