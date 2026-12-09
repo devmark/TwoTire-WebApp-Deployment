@@ -61,6 +61,7 @@ jobs:
     defaults:
       run:
         working-directory: terraform
+  
 
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
@@ -93,12 +94,16 @@ jobs:
           retry-max-attempts: 1
 
       - name: Set up Terraform
+        env:
+          TF_IN_AUTOMATION: 
         uses: hashicorp/setup-terraform@v3
 
       - name: Terraform Init
         run: terraform init
 
       - name: Terraform Plan
+        env:
+          TF_VAR_PUBLIC_KEY: ${{ secrets.EC2_SSH_PUBLIC_KEY }}
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
