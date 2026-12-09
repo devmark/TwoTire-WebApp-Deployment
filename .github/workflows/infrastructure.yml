@@ -103,7 +103,7 @@ jobs:
 
       - name: Terraform Plan
         env:
-          TF_VAR_PUBLIC_KEY: ${{ secrets.EC2_SSH_PUBLIC_KEY }}
+          TF_VAR_ssh_public_key: ${{ secrets.EC2_SSH_PUBLIC_KEY }}
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
