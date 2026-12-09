@@ -51,6 +51,8 @@ jobs:
     name: Provision Infrastructure
     runs-on: ubuntu-latest
     needs: validate
+    outputs:
+      ec2_ip: ${{ steps.get_ec2_ip.outputs.ec2_ip }}
     environment:
       name: development
 
