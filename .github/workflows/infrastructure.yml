@@ -173,12 +173,12 @@ jobs:
       - name: validate Ansible Playbook
         working-directory: ansible
         run: |
-          ansible-playbook --syntax-check playbook.yml
+          ansible-playbook --syntax-check ansible/playbook.yml
 
       - name: Run Ansible Playbook
         working-directory: ansible
         run: |
-          ansible-playbook -i inventory.ini, playbook.yml
+          ansible-playbook -i ansible/inventory/hosts.ini, ansible/playbook.yml
 
       - name: Cleanup SSH Key
         run: |
