@@ -165,7 +165,7 @@ jobs:
 
           cat > inventory/hosts.ini <<EOF
           [webservers]
-          ansible_host=$EC2_IP
+          web01 ansible_host=$EC2_IP
 
           [webservers:vars]
           ansible_user=ubuntu
