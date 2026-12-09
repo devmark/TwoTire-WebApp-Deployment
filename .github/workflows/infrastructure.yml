@@ -178,7 +178,7 @@ jobs:
       - name: Run Ansible Playbook
         working-directory: ansible
         run: |
-          ansible-playbook -i "inventory/hosts.ini," -c playbook.yml
+          ansible-playbook -i inventory.ini, playbook.yml
 
       - name: Cleanup SSH Key
         run: |
