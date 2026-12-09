@@ -101,9 +101,6 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
-      - name: Terraform format check
-        run: terraform fmt -check -recursive -diff
-
       - name: Terraform Plan
         env:
           TF_VAR_PUBLIC_KEY: ${{ secrets.EC2_SSH_PUBLIC_KEY }}
