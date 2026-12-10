@@ -14,10 +14,37 @@
         name:
           - git
           - docker.io
+          - fontconfig
+          - openjdk-21-jre
         state: present
 
     - name: start and enable docker service
       ansible.builtin.service:
         name: docker
+        state: started
+        enabled: yes
+
+    - name: add jenkins GPG key
+      ansible.builtin.apt_key:
+        url:  https://pkg.jenkins.io/debian-stable/jenkins.io-2026.key
+        state: present
+    
+    - name: add jenkins repository
+      ansible.builtin.apt_repository:
+        repo: deb https://pkg.jenkins.io/debian-stable binary/
+        state: present
+
+    - name: update package list after adding jenkins repository
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: install jenkins
+      ansible.builtin.apt:
+        name: jenkins
+        state: present
+    
+    - name: ensure jenkins service is started and enabled
+      ansible.builtin.service:
+        name: jenkins
         state: started
         enabled: yes
