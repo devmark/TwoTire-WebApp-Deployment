@@ -5,12 +5,12 @@
 
   tasks:
     - name: update all packages to the latest version
-      ansible.builtin.yum:
+      ansible.builtin.apt:
         name: "*"
         state: latest
     
     - name: install required packages
-      ansible.builtin.yum:
+      ansible.builtin.apt:
         name:
           - git
           - docker
