@@ -13,7 +13,7 @@
       ansible.builtin.apt:
         name:
           - git
-          - docker
+          - docker.io
         state: present
 
     - name: start and enable docker service
