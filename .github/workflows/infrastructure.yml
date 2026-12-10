@@ -157,6 +157,15 @@ jobs:
           printf "%s\n" "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
 
+      - name: Configure SSH Known Hosts
+        env:
+          EC2_IP: ${{ needs.provision.outputs.ec2_ip }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -H "$EC2_IP" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
       - name: Generate Ansible Inventory
         env:
           EC2_IP: ${{ needs.provision.outputs.ec2_ip }}
