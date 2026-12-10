@@ -5,7 +5,7 @@ variable "key_name" {
 }
 
 variable "my_ip" {
-  description = "The IP address to allow SSH access from"
+  description = "The IP address to allow SSH access from my IP"
   type        = string
   default     = "0.0.0.0/0"
 }
